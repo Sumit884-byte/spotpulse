@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────── SpotPulse tokens: dark-only "night shift" palette ───────── */
+:root,
+.dark {
+  --background: #07080b;
+  --foreground: #f5f6f8;
+  --card: #101217;
+  --card-foreground: #f5f6f8;
+  --popover: #12141a;
+  --popover-foreground: #f5f6f8;
+  --primary: #ffd60a;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1b1e27;
+  --secondary-foreground: #f5f6f8;
+  --muted: #1b1e27;
+  --muted-foreground: #9aa1b2;
+  --accent: #232733;
+  --accent-foreground: #f5f6f8;
+  --destructive: #ff453a;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: #ffd60a;
+  --radius: 0.875rem;
+
+  --brand: #ffd60a;
+  --request: #ff4fd8;
+  --ok: #30d158;
+  --warn: #ff9f0a;
+  --heat-1: #5b6cff;
+  --heat-2: #32d7ff;
+  --heat-3: #ffd60a;
+  --heat-4: #ff8a00;
+  --heat-5: #ff3b30;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-request: var(--request);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-heat-5: var(--heat-5);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Magic UI animations */
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shine: shine var(--duration) infinite linear;
+  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-ripple: ripple var(--duration, 2s) ease calc(var(--i, 0) * 0.2s) infinite;
+  --animate-gradient: gradient 8s linear infinite;
+  @keyframes shimmer-slide {
+    to { transform: translate(calc(100cqw - 100%), 0); }
+  }
+  @keyframes spin-around {
+    0% { transform: translateZ(0) rotate(0); }
+    15%, 35% { transform: translateZ(0) rotate(90deg); }
+    65%, 85% { transform: translateZ(0) rotate(270deg); }
+    100% { transform: translateZ(0) rotate(360deg); }
+  }
+  @keyframes shine {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    to { background-position: 0% 0%; }
+  }
+  @keyframes shiny-text {
+    0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+    30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+  }
+  @keyframes ripple {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(0.9); }
+  }
+  @keyframes gradient {
+    to { background-position: var(--bg-size, 300%) 0; }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html,
+  body {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ambient heat glow behind full-page screens */
+.sp-aurora {
+  background:
+    radial-gradient(60% 40% at 85% -5%, rgb(255 138 0 / 0.16), transparent 70%),
+    radial-gradient(50% 35% at 0% 0%, rgb(255 59 48 / 0.12), transparent 70%),
+    var(--background);
+}
+
+.heat-gradient {
+  background: linear-gradient(90deg, var(--heat-1), var(--heat-2), var(--heat-3), var(--heat-4), var(--heat-5));
+}
+
+/* ───────── Leaflet, themed ───────── */
+.leaflet-container {
+  background: #0b0d12;
+  font-family: inherit;
+}
+.leaflet-control-attribution {
+  background: rgb(7 8 11 / 0.7) !important;
+  color: #8a90a0 !important;
+  font-size: 9px !important;
+}
+.leaflet-control-attribution a {
+  color: #b8bfcf !important;
+}
+.leaflet-tooltip {
+  background: var(--popover);
+  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.5);
+}
+.leaflet-tooltip-top:before {
+  border-top-color: var(--popover);
+}
+.sp-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  border: 2px solid #07080b;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sp-badge.selected {
+  transform: scale(1.35);
+  border-color: #fff;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.15), 0 6px 18px rgb(0 0 0 / 0.6);
+}
+.sp-truck {
+  font-size: 20px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.8));
+}
+.sp-pin {
+  font-size: 30px;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.7));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.pb-nav {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  /* no bottom tab bar on tablet and desktop: the nav is a side rail */
+  .pb-nav {
+    padding-bottom: 48px;
+  }
+}
