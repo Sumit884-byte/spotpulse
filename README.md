@@ -6,6 +6,8 @@ Built with Next.js (App Router) + React 19, Tailwind CSS v4, Leaflet, and a low-
 
 **UI:** [shadcn/ui](https://ui.shadcn.com) (Radix base, Nova preset; dark-only theme tokens in `app/globals.css`) and [Magic UI](https://magicui.design) motion components, all copied into `components/ui/`. Add more with `npx shadcn@latest add <name>` or `npx shadcn@latest add https://magicui.design/r/<name>.json`. Two local tweaks to the primitives: an `xl` size on Button and Toggle, a `chip` variant on Toggle (both for thumb-friendly controls), and track/range/thumb class hooks on Slider and Progress.
 
+**Demo video:** https://youtu.be/YdKZUG6Lz4E
+
 ## Run it
 
 ```bash
